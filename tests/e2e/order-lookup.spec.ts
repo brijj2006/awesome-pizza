@@ -1,20 +1,21 @@
 import { test, expect } from '@playwright/test';
+import { AwesomePizzaPage } from './page-objects/awesomePizzaPage';
 
 test('customer can look up an existing order', async ({ page }) => {
-  await page.goto('/');
+  const pizzaPage = new AwesomePizzaPage(page);
 
-  await page.getByLabel('Order ID:').fill('order-001');
-  await page.getByRole('button', { name: 'Look Up Order' }).click();
+  await pizzaPage.goto();
+  await pizzaPage.lookupOrder('order-001');
 
-  await expect(page.locator('#order-details')).toContainText('John Doe');
-  await expect(page.locator('#order-details')).toContainText('RECEIVED');
+  await expect(pizzaPage.orderDetails).toContainText('John Doe');
+  await expect(pizzaPage.orderDetails).toContainText('RECEIVED');
 });
 
 test('lookup shows an error for a missing order', async ({ page }) => {
-  await page.goto('/');
+  const pizzaPage = new AwesomePizzaPage(page);
 
-  await page.getByLabel('Order ID:').fill('missing-order');
-  await page.getByRole('button', { name: 'Look Up Order' }).click();
+  await pizzaPage.goto();
+  await pizzaPage.lookupOrder('missing-order');
 
-  await expect(page.locator('#notification')).toContainText('Order not found');
+  await expect(pizzaPage.notification).toContainText('Order not found');
 });
