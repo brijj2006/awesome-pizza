@@ -1,10 +1,13 @@
 import { test, expect } from '@playwright/test';
+import { AwesomePizzaPage } from './page-objects/awesomePizzaPage';
 
 test('homepage renders core sections', async ({ page }) => {
-  await page.goto('/');
+  const pizzaPage = new AwesomePizzaPage(page);
 
-  await expect(page.getByRole('heading', { name: "Today's Menu" })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Your Order' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Order Management' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Toggle dark theme' })).toBeVisible();
+  await pizzaPage.goto();
+
+  await expect(pizzaPage.menuHeading).toBeVisible();
+  await expect(pizzaPage.orderHeading).toBeVisible();
+  await expect(pizzaPage.orderManagementHeading).toBeVisible();
+  await expect(pizzaPage.themeToggle).toBeVisible();
 });

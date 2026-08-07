@@ -1,19 +1,19 @@
 import { test, expect } from '@playwright/test';
+import { AwesomePizzaPage } from './page-objects/awesomePizzaPage';
 
 test('customer can place an order from the menu', async ({ page }) => {
-  await page.goto('/');
+  const pizzaPage = new AwesomePizzaPage(page);
 
-  await expect(page.getByRole('heading', { name: /Awesome Pizza/i })).toBeVisible();
-  await expect(page.getByRole('heading', { name: "Today's Menu" })).toBeVisible();
+  await pizzaPage.goto();
 
-  const margheritaItem = page.locator('.menu-item').filter({ hasText: 'Margherita Pizza' });
-  await expect(margheritaItem).toBeVisible();
-  await margheritaItem.locator('.quantity-btn').last().click();
+  await expect(pizzaPage.appHeading).toBeVisible();
+  await expect(pizzaPage.menuHeading).toBeVisible();
 
-  await page.getByLabel('Your Name:').fill('Ava');
-  await page.getByRole('button', { name: 'Place Order' }).click();
+  await pizzaPage.addPizzaToCart('Margherita Pizza');
+  await pizzaPage.fillCustomerName('Ava');
+  await pizzaPage.placeOrder();
 
-  await expect(page.locator('#notification')).toContainText('Order placed successfully');
-  await expect(page.locator('#order-details')).toContainText('Ava');
-  await expect(page.locator('#order-details')).toContainText('RECEIVED');
+  await expect(pizzaPage.notification).toContainText('Order placed successfully');
+  await expect(pizzaPage.orderDetails).toContainText('Ava');
+  await expect(pizzaPage.orderDetails).toContainText('RECEIVED');
 });
