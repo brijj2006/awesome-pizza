@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "tsx api/server.ts"
+    "start": "tsx api/server.ts",
+    "test:e2e": "playwright test"
   },
   "repository": {
     "type": "git",
@@ -19,7 +20,9 @@
   },
   "homepage": "https://github.com/alexhddev/awesome-pizza#readme",
   "devDependencies": {
+    "@playwright/test": "^1.62.1",
     "@types/node": "^25.4.0",
+    "playwright": "^1.62.1",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3"
   },

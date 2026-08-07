@@ -248,3 +248,34 @@ curl -X PUT http://localhost:3000/api/orders/order-001 \
   -H "Content-Type: application/json" \
   -d '{"status": "DELIVERING"}'
 ```
+
+## End-to-End Testing with Playwright
+
+This repository includes a Playwright suite for browser-based testing of the pizza ordering experience.
+
+### Install dependencies
+
+```bash
+npm install
+npx playwright install chromium
+```
+
+### Run the test suite
+
+```bash
+npm run test:e2e
+```
+
+### Run tests in headed mode
+
+```bash
+npx playwright test --headed
+```
+
+### View the HTML report
+
+```bash
+npx playwright show-report
+```
+
+The test specs live in the [tests/e2e](tests/e2e) folder and cover the main order flow, cart validation, order lookup, and homepage smoke checks.
