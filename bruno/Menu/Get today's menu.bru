@@ -1,0 +1,15 @@
+meta {
+  name: Get today's menu
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/daily-menu
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}

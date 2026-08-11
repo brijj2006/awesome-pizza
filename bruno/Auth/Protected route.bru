@@ -1,0 +1,19 @@
+meta {
+  name: Protected route
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/protected
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+headers {
+  Accept: application/json
+}

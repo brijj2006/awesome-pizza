@@ -1,0 +1,29 @@
+meta {
+  name: Update order
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/orders/{{orderId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "sender": "Jane Doe",
+    "status": "DELIVERING",
+    "contents": [
+      {
+        "name": "Vegetarian Delight",
+        "quantity": 1
+      }
+    ]
+  }
+}
